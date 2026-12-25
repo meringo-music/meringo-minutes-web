@@ -369,10 +369,11 @@
         "made up",
         "invented"
       ],
-      "answer": "As far as you can check it. Most summary sentences carry a timestamp, and with Ollama a second model sets aside what it can't support. Neither is perfect. In the demo, 4 of 11 timestamps point at a line that doesn't state the claim, and the check kept a sentence that merged two facts.",
+      "answer": "As far as you can check it. Most summary sentences carry a timestamp, and with Ollama a second model sets aside what it can't support. Neither is perfect. In the demo, none of the 11 timestamps landed on a line that states the whole claim: 4 point at a line that doesn't state it, and 7 at a line that states part of it. The check also kept a sentence that merged two facts.",
       "facts": [
+        "demo-anchored",
         "demo-anchor-miss",
-        "demo-anchored"
+        "demo-anchor-partial"
       ],
       "app": [],
       "group": "accuracy",
@@ -380,7 +381,7 @@
         "DECISIONS 2026-09-21; AUDIT: app's own state",
         "AUDIT counts; AUDIT row 8"
       ],
-      "asOf": "2026-09-23"
+      "asOf": "2026-12-25"
     },
     {
       "id": "f15",
