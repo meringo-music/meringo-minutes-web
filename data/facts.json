@@ -226,6 +226,27 @@
       "asOf": "2026-09-23"
     },
     {
+      "id": "capped-memory",
+      "value": "16 GB",
+      "source": "Minutes room, 2026-11-29: a 16 GB Mac, simulated (HQ journal, mac, note 0643cba6b30d)",
+      "method": "The Mac mini with an M4 and 24 GB, held to a 16 GB Mac: 8 GB of memory locked and the GPU's wired limit set to 10,922 MB. The first 60:00 of the same recording as hour-processing, imported into Meringo Minutes 1.1.0 (3) with the shipped defaults and other apps closed. The memory it was held to. Not a Mac sold with 16 GB.",
+      "asOf": "2026-11-29"
+    },
+    {
+      "id": "capped-hour-processing",
+      "value": "30 minutes",
+      "source": "Minutes room, 2026-11-29: a 16 GB Mac, simulated (HQ journal, mac, note 0643cba6b30d)",
+      "method": "The Mac mini with an M4 and 24 GB, held to a 16 GB Mac: 8 GB of memory locked and the GPU's wired limit set to 10,922 MB. The first 60:00 of the same recording as hour-processing, imported into Meringo Minutes 1.1.0 (3) with the shipped defaults and other apps closed. Finished in 30 min 05 s, stated as about 30 minutes; the same hour took 26 min 24 s with all 24 GB. One run.",
+      "asOf": "2026-11-29"
+    },
+    {
+      "id": "capped-swap",
+      "value": "10 GB",
+      "source": "Minutes room, 2026-11-29: a 16 GB Mac, simulated (HQ journal, mac, note 0643cba6b30d)",
+      "method": "The Mac mini with an M4 and 24 GB, held to a 16 GB Mac: 8 GB of memory locked and the GPU's wired limit set to 10,922 MB. The first 60:00 of the same recording as hour-processing, imported into Meringo Minutes 1.1.0 (3) with the shipped defaults and other apps closed. Swap peaked at 10.2 GB and free memory bottomed at 2%, stated as about 10 GB of free disk.",
+      "asOf": "2026-11-29"
+    },
+    {
       "id": "hour-processing",
       "value": "26½ minutes",
       "source": "Minutes room, 2026-10-07: an hour-long meeting, timed (HQ handoff 2026-10-07-minutes-hour-long-meeting-timed.md)",

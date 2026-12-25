@@ -55,7 +55,7 @@
         "name": "Does anything about my meetings get sent anywhere?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "By default, no. The app's own traffic is models coming in the first time they're needed, a once-a-day check for a new version, which carries nothing about your meetings, and the new version itself if you choose to install it. There's no analytics, telemetry or crash-reporting code in the app. If you point the summariser at Ollama on another machine, each transcript goes there, and the privacy panel turns orange and names it."
+          "text": "By default, no. The app's own traffic is models coming in the first time they're needed, a once-a-day check for a new version, which carries nothing about your meetings, and the new version itself if you choose to install it. There's no analytics, telemetry or crash-reporting code in the app. If you point the summariser at Ollama on another machine, each transcript goes there, and the privacy panel turns orange and names it. The same is true if you pick one of Ollama's cloud models, which run on Ollama's servers."
         }
       },
       {
@@ -87,7 +87,7 @@
         "name": "Can I run the summariser on another computer?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes: point the server URL in Settings at another machine running Ollama. Each transcript is then sent there, and the privacy panel turns orange and names the machine. The audio and the transcript stay stored on your Mac."
+          "text": "Yes: point the server URL in Settings at another machine running Ollama. Each transcript is then sent there, and the privacy panel turns orange and names the machine. The audio and the transcript stay stored on your Mac. Ollama's cloud models work the same way, except that the other machine is Ollama's."
         }
       },
       {
@@ -175,7 +175,7 @@
         "name": "Does Ask ever get it wrong?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. In the demo it refused one question the meeting did answer, and it added “dollars” to another answer when nobody named a currency. Asked again, it gave the same answer word for word, mistake included."
+          "text": "Yes. In the demo it said it found nothing for one question the meeting did answer, and it added “dollars” to another answer when nobody named a currency. Asked again, it gave the same answer word for word, mistake included."
         }
       },
       {
@@ -255,7 +255,7 @@
         "name": "How much memory does it need?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "I don't know the minimum yet. I've measured it only on an M4 with 24 GB."
+          "text": "16 GB is the least it's been tried with, and it's tight. My M4 with 24 GB, held down to 16 GB, finished an hour of audio in about 30 minutes, against 26½ minutes with all of it. It ran almost out of memory on the way, so expect the Mac to drag while the notes are written, and leave about 10 GB of disk free on top of the models. That was one run. It hasn't been tried on a Mac sold with 16 GB, or with anything less."
         }
       },
       {
@@ -263,7 +263,7 @@
         "name": "What is Ollama, and why do I need it?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Ollama is a free app that runs language models, by default on your own Mac. Meringo Minutes uses it for the summary, the check and Ask. Without it, a meeting is still transcribed and its summary waits for Ollama. Apple Intelligence is listed in Settings as experimental."
+          "text": "Ollama is a free app that runs language models, by default on your own Mac. It also offers cloud models, which run on its servers; the default setup doesn't use them, and if you pick one, each transcript is sent there. Meringo Minutes uses it for the summary, the check and Ask. Without it, a meeting is still transcribed and its summary waits for Ollama. Apple Intelligence is listed in Settings as experimental."
         }
       },
       {
@@ -279,7 +279,7 @@
         "name": "How much does it cost?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "$79 during the first month after launch, then $99. You pay once, and there's no subscription."
+          "text": "$79 during the first month after launch, then $99. You pay once, and there's no subscription. One licence covers one Mac and every 1.x update."
         }
       },
       {
@@ -319,7 +319,7 @@
         "name": "Will the other people in the meeting know?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, by default. As recording starts, the app says out loud: “I'm recording this meeting to take notes. The recording stays on my Mac.” You can change the words or switch it off, and it stays on until you do. A recording made without it is marked Unannounced."
+          "text": "Yes, by default. As recording starts, the app says out loud: “I'm recording this meeting to take notes. The recording stays on my Mac.” You can change the words or switch it off, and it stays on until you do. If you're on headphones, the far end of a call may not hear it, so tell them yourself. A recording made without it is marked Unannounced."
         }
       },
       {
@@ -479,7 +479,7 @@
       </details>
       <details class="faq-item" id="f03">
         <summary>Does anything about my meetings get sent anywhere?</summary>
-        <p>By default, no. The app's own traffic is models coming in the first time they're needed, a once-a-day check for a new version, which carries nothing about your meetings, and the new version itself if you choose to install it. There's no analytics, telemetry or crash-reporting code in the app. If you point the summariser at Ollama on another machine, each transcript goes there, and the privacy panel turns orange and names it.</p>
+        <p>By default, no. The app's own traffic is models coming in the first time they're needed, a once-a-day check for a new version, which carries nothing about your meetings, and the new version itself if you choose to install it. There's no analytics, telemetry or crash-reporting code in the app. If you point the summariser at Ollama on another machine, each transcript goes there, and the privacy panel turns orange and names it. The same is true if you pick one of Ollama's cloud models, which run on Ollama's servers.</p>
       </details>
       <details class="faq-item" id="f06">
         <summary>Does it check for updates?</summary>
@@ -495,7 +495,7 @@
       </details>
       <details class="faq-item" id="f09">
         <summary>Can I run the summariser on another computer?</summary>
-        <p>Yes: point the server URL in Settings at another machine running Ollama. Each transcript is then sent there, and the privacy panel turns orange and names the machine. The audio and the transcript stay stored on your Mac.</p>
+        <p>Yes: point the server URL in Settings at another machine running Ollama. Each transcript is then sent there, and the privacy panel turns orange and names the machine. The audio and the transcript stay stored on your Mac. Ollama's cloud models work the same way, except that the other machine is Ollama's.</p>
       </details>
       <details class="faq-item" id="f10">
         <summary>What does it read on my Mac?</summary>
@@ -547,7 +547,7 @@
       </details>
       <details class="faq-item" id="f21">
         <summary>Does Ask ever get it wrong?</summary>
-        <p>Yes. In the demo it refused one question the meeting did answer, and it added “dollars” to another answer when nobody named a currency. Asked again, it gave the same answer word for word, mistake included.</p>
+        <p>Yes. In the demo it said it found nothing for one question the meeting did answer, and it added “dollars” to another answer when nobody named a currency. Asked again, it gave the same answer word for word, mistake included.</p>
       </details>
     </section>
 
@@ -595,11 +595,11 @@
       </details>
       <details class="faq-item" id="f35">
         <summary>How much memory does it need?</summary>
-        <p>I don't know the minimum yet. I've measured it only on an <span data-fact="test-mac-chip">M4</span> with <span data-fact="test-mac-memory">24 GB</span>.</p>
+        <p><span data-fact="capped-memory">16 GB</span> is the least it's been tried with, and it's tight. My <span data-fact="test-mac-chip">M4</span> with <span data-fact="test-mac-memory">24 GB</span>, held down to <span data-fact="capped-memory">16 GB</span>, finished an hour of audio in about <span data-fact="capped-hour-processing">30 minutes</span>, against <span data-fact="hour-processing">26½ minutes</span> with all of it. It ran almost out of memory on the way, so expect the Mac to drag while the notes are written, and leave about <span data-fact="capped-swap">10 GB</span> of disk free on top of the models. That was one run. It hasn't been tried on a Mac sold with <span data-fact="capped-memory">16 GB</span>, or with anything less.</p>
       </details>
       <details class="faq-item" id="f36">
         <summary>What is Ollama, and why do I need it?</summary>
-        <p>Ollama is a free app that runs language models, by default on your own Mac. Meringo Minutes uses it for the summary, the check and Ask. Without it, a meeting is still transcribed and its summary waits for Ollama. Apple Intelligence is listed in Settings as experimental.</p>
+        <p>Ollama is a free app that runs language models, by default on your own Mac. It also offers cloud models, which run on its servers; the default setup doesn't use them, and if you pick one, each transcript is sent there. Meringo Minutes uses it for the summary, the check and Ask. Without it, a meeting is still transcribed and its summary waits for Ollama. Apple Intelligence is listed in Settings as experimental.</p>
       </details>
       <details class="faq-item" id="f37">
         <summary>Can I import a recording I already have?</summary>
@@ -611,7 +611,7 @@
       <h2 id="topic-price">Price and trial</h2>
       <details class="faq-item" id="f39">
         <summary>How much does it cost?</summary>
-        <p><span data-fact="price-launch">$79</span> during the first month after launch, then <span data-fact="price">$99</span>. You pay once, and there's no subscription.</p>
+        <p><span data-fact="price-launch">$79</span> during the first month after launch, then <span data-fact="price">$99</span>. You pay once, and there's no subscription. One licence covers one Mac and every <span data-fact="licence-series">1.x</span> update.</p>
       </details>
       <details class="faq-item" id="f40">
         <summary>When can I buy it?</summary>
@@ -635,7 +635,7 @@
       <h2 id="topic-consent">Consent and the announcement</h2>
       <details class="faq-item" id="f45">
         <summary>Will the other people in the meeting know?</summary>
-        <p>Yes, by default. As recording starts, the app says out loud: “<span data-lint="app">I'm recording this meeting to take notes. The recording stays on my Mac.</span>” You can change the words or switch it off, and it stays on until you do. A recording made without it is marked Unannounced.</p>
+        <p>Yes, by default. As recording starts, the app says out loud: “<span data-lint="app">I'm recording this meeting to take notes. The recording stays on my Mac.</span>” You can change the words or switch it off, and it stays on until you do. If you're on headphones, the far end of a call may not hear it, so tell them yourself. A recording made without it is marked Unannounced.</p>
       </details>
       <details class="faq-item" id="f46">
         <summary>Does it join my calls as a bot?</summary>

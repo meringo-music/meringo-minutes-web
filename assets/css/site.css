@@ -318,6 +318,7 @@ h2 em { font-style: italic; color: var(--accent-ink); font-weight: 500; }
 .fine { font-size: var(--text-sm); color: var(--text-2); }
 .hero-price { margin: var(--space-6) 0 0; font-size: var(--text-sm); color: var(--text-2); }
 .hero-price [data-fact] { color: var(--text); font-weight: 600; }
+.hero-price + .fine { margin: var(--space-3) 0 0; }
 
 /* The hero window sits on a velvet bloom: the family's depth, kept quiet */
 .hero-stage { position: relative; }
