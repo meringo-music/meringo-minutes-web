@@ -81,6 +81,7 @@
     <p>In the current build, by default, the app itself connects to model downloads, the first time each model is needed, to the Ollama server on your own Mac, and once a day to its update feed. If you choose to install a new version, it downloads it from the same host as the feed. Ollama fetches its own models from its own registry.</p>
     <p>There's no account or sync, no analytics, telemetry or crash reporting, and no remote config.</p>
     <p>If you point the summariser at Ollama on another machine, each meeting's transcript is sent there, and the privacy panel turns orange and names it.</p>
+    <p>Ollama also offers cloud models, which run on its own servers. If you pick a cloud model, Ollama passes each meeting's transcript on to it, under <a href="https://ollama.com/privacy" rel="noopener">Ollama's privacy policy</a>. The panel names the host for that too. The default setup uses no cloud model.</p>
 
     <h3 id="updates">The update check</h3>
     <p>Once a day the app fetches its list of releases, <code>appcast.xml</code>, from <code>updates.meringominutes.app</code> on Cloudflare R2. The request carries your IP address, and the version numbers of the app and of its updater in the user agent. It sends no profile of your Mac, and nothing about your meetings or your licence. When there's a new version, the app shows what changed and you choose whether to install it.</p>

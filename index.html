@@ -89,12 +89,13 @@
         <div class="hero-copy">
           <p class="eyebrow">A note-taking app for meetings, on the Mac</p>
           <h1 id="hero-title">Meeting notes you can check against the recording.</h1>
-          <p class="lead">Meringo Minutes records the meeting and writes the notes on your own Mac, by default. Each point in the summary carries the moment it was said, so you can click it and hear it.</p>
+          <p class="lead">Meringo Minutes records the meeting and writes the notes. Most points in the summary carry a timestamp: click one and you hear the recording from about there. A second model checks the summary against the transcript. By default, it all happens on your own Mac.</p>
           <div class="actions">
             <a class="button button-primary" href="mailto:support@meringo.app?subject=Tell%20me%20when%20Meringo%20Minutes%20is%20ready&amp;body=One%20email%20when%20it%27s%20ready%2C%20please.">Tell me when it's ready</a>
             <a class="button button-quiet" href="#demo">See one meeting</a>
           </div>
           <p class="hero-price"><span data-fact="price-launch">$79</span> in the first month after launch, then <span data-fact="price">$99</span>. Paid once, no subscription. Not for sale yet.</p>
+          <p class="fine">The models run in Ollama, a separate free app. Your Mac does all the work unless you pick a model on another computer, or one of Ollama's cloud models. Then each transcript is sent there.</p>
         </div>
 
         <figure class="figure hero-stage">
@@ -125,17 +126,17 @@
         <ul>
           <li>
             <p class="reason-title">It stays on your Mac, by default.</p>
-            <p>No account, no sync, no usage tracking.</p>
+            <p>No account, no sync, no usage tracking. A transcript leaves only if you pick a model that runs somewhere else.</p>
             <a href="#privacy">Where a meeting goes</a>
           </li>
           <li>
             <p class="reason-title">When the meeting didn't say, it says so.</p>
-            <p>In the test meeting, all <span data-fact="ask-unanswerable">8</span> questions the transcript doesn't fully answer got the same refusal.</p>
+            <p>In the test meeting, it said so for all <span data-fact="ask-unanswerable">8</span> questions the transcript doesn't fully answer.</p>
             <a href="#ask">How it answers</a>
           </li>
           <li>
             <p class="reason-title">Nothing joins the call.</p>
-            <p>By default it says out loud that it's recording, in words you can change.</p>
+            <p>By default it says out loud that it's recording, in words you can change. If you're on headphones, the far end may not hear it, so tell them yourself.</p>
             <a href="#room">What it says</a>
           </li>
         </ul>
@@ -146,8 +147,8 @@
       <div class="wrap">
         <div class="proof-text">
           <h2 id="timestamps-title">Click a timestamp. <em>Hear it said.</em></h2>
-          <p>Every summary point carries the moment it came from. Click it and the transcript opens on that line, with the recording cued to play from there.</p>
-          <p>Sometimes it lands a little early. Treat a timestamp as the place to start listening; the line is close.</p>
+          <p>Most summary points carry the moment they came from. Click one and the transcript opens on that line, with the recording cued to play from there.</p>
+          <p>It often lands a little early, or on a line that says only part of the point. Treat a timestamp as the place to start listening; the line is close.</p>
         </div>
         <figure class="shot">
           <picture>
@@ -166,7 +167,7 @@
         <div class="proof-text">
           <h2 id="ask-title">Ask it a question. <em>It cites the line.</em></h2>
           <p>Each sentence of an answer quotes the transcript lines it came from. When nothing in the meeting holds, the whole answer is <q data-lint="app">I found nothing in this meeting that says that.</q></p>
-          <p>Across <span data-fact="bench-ask-meetings">24</span> public meetings and <span data-fact="bench-ask-questions">60</span> questions, it refused <span data-fact="bench-notsaid-refused">12</span> of the <span data-fact="bench-notsaid">14</span> that asked for something the meeting never says, and all <span data-fact="bench-wrong-meeting-refused">14</span> when those questions were put to the wrong meeting. When it's unsure it says nothing, which is the mistake I'd rather it made.</p>
+          <p>Across <span data-fact="bench-ask-meetings">24</span> public meetings and <span data-fact="bench-ask-questions">60</span> questions, it rightly gave that answer to <span data-fact="bench-notsaid-refused">12</span> of the <span data-fact="bench-notsaid">14</span> that asked for something the meeting never says, and to all <span data-fact="bench-wrong-meeting-refused">14</span> when those questions were put to the wrong meeting. When it's unsure it gives the same answer, so sometimes it misses one the meeting did answer. That's the mistake I'd rather it made.</p>
         </div>
         <figure class="shot">
           <picture>
@@ -204,7 +205,8 @@
         <h2 id="room-title">It tells the room.</h2>
         <blockquote class="spoken" data-lint="app"><p>I'm recording this meeting to take notes. The recording stays on my Mac.</p></blockquote>
         <div class="prose">
-          <p>By default, that's what it says out loud as recording starts, and the words go into the recording too. You can change them, or switch it off; it stays on until you do. Nothing joins the call and no invite goes out, so the announcement is how the others find out. On headphones, the far end of a call may not hear it.</p>
+          <p>By default, that's what it says out loud as recording starts, and the words go into the recording too. You can change them, or switch it off; it stays on until you do. Nothing joins the call and no invite goes out, so the announcement is how the others find out. On headphones, the far end of a call may not hear it, so tell them yourself.</p>
+          <p>If you've picked a model that runs somewhere else, change the words. The audio stays put, but the transcript is sent to that model.</p>
           <p>It hears whatever your Mac plays, so it isn't tied to any one call app.</p>
           <p>It doesn't try to work out whose consent law applies. The code gives the reason: <q>the strictest participant's law governs, and nobody's location is knowable.</q> It isn't legal advice.</p>
         </div>
@@ -222,7 +224,7 @@
           <blockquote class="app-quote" data-lint="app">
             <p>Audio, transcripts, summaries and mindmaps are produced and stored on this machine. There is no account, no sync and no usage tracking. The only internet use is downloading a model the first time it is needed, and checking once a day for a new version of the app; talking to Ollama stays on this Mac.</p>
           </blockquote>
-          <p>Point the summariser at another computer on your network and the panel turns orange and names it. <a href="/how-it-works/#network">A test in the build</a> runs a real meeting through the processing pipeline, watches the network while it does, and fails on any connection there that isn't local. The update check and model downloads happen outside that test.</p>
+          <p>Point the summariser at another computer on your network and the panel turns orange and names it. It does the same if you pick one of Ollama's cloud models: Ollama passes each transcript on to its own servers. <a href="/how-it-works/#network">A test in the build</a> runs a real meeting through the processing pipeline, watches the network while it does, and fails on any connection there that isn't local. The update check and model downloads happen outside that test.</p>
           <p><a href="/privacy/">What this site and the app read, in full</a></p>
         </div>
       </div>
@@ -258,8 +260,8 @@
           <h3 id="score-title">Where it went wrong, counted</h3>
           <!-- sync:demo-score -->
           <ul class="score-list">
-            <li><b data-tally="trapsRefused">8</b> of <b data-tally="traps">8</b> questions the meeting doesn't fully answer: refused</li>
-            <li><b data-tally="answerableRefused">1</b> of <b data-tally="answerable">8</b> questions it could have answered: refused anyway</li>
+            <li><b data-tally="trapsRefused">8</b> of <b data-tally="traps">8</b> questions the meeting doesn't fully answer: it said so</li>
+            <li><b data-tally="answerableRefused">1</b> of <b data-tally="answerable">8</b> questions it could have answered: missed</li>
             <li><b data-tally="invented">1</b> answer adds a word nobody said</li>
             <li><b data-tally="lineNo">4</b> of <b data-tally="anchored">11</b> timestamps land early, on a line before the claim</li>
             <li>the other <b data-tally="linePartly">7</b> land on a line that says only part of it</li>
@@ -382,7 +384,7 @@
           <div class="card price">
             <p class="price-big"><span data-fact="price">$99</span> <span class="price-once">paid once</span></p>
             <p><span data-fact="price-launch">$79</span> during the first month after launch, and the date that ends will be printed here from launch day. No subscription. Once it's on sale, <span data-fact="refund-days">30</span> days to a refund, no questions.</p>
-            <p>The free version records and transcribes every meeting, and writes the notes for your first three. A recording under ten minutes doesn't count towards them.</p>
+            <p>From launch, a free version will record and transcribe every meeting, and write the notes for your first three. A recording under ten minutes doesn't count towards them.</p>
             <div class="actions">
               <a class="button button-primary" href="mailto:support@meringo.app?subject=Tell%20me%20when%20Meringo%20Minutes%20is%20ready&amp;body=One%20email%20when%20it%27s%20ready%2C%20please.">Email me when it's ready</a>
             </div>
@@ -390,9 +392,9 @@
           </div>
           <ul class="needs">
             <li>An Apple Silicon Mac on <span data-fact="requires-macos">macOS 27</span> or later.</li>
-            <li>Ollama, a free app that runs the models. The setup assistant finds it, or takes you to Ollama's download page.</li>
+            <li>Ollama, a separate free app that runs the models. The setup assistant finds it, or takes you to Ollama's download page.</li>
             <li>About <span data-fact="size-default-install">15 GB</span> of disk for the default setup, most of it the two language models.</li>
-            <li>Tested on an <span data-fact="test-mac-chip">M4</span> with <span data-fact="test-mac-memory">24 GB</span>.</li>
+            <li>Tested on an <span data-fact="test-mac-chip">M4</span> with <span data-fact="test-mac-memory">24 GB</span>. With <span data-fact="capped-memory">16 GB</span> it's <a href="/faq/#f35">slower</a>.</li>
           </ul>
           <p><a href="/download/">Every size, on the download page</a></p>
         </div>
@@ -419,7 +421,7 @@
           <ul class="teaser">
             <li><a href="/faq/#f01">Does it work offline?</a> Yes, once the models are downloaded.</li>
             <li><a href="/faq/#f02">Is my data encrypted?</a> No, the app adds no encryption of its own. Your meetings are ordinary files: macOS file permissions protect them, and FileVault does too if it's on.</li>
-            <li><a href="/faq/#f45">Will the other people in the meeting know?</a> By default, it tells them out loud.</li>
+            <li><a href="/faq/#f45">Will the other people in the meeting know?</a> By default, it tells them out loud. On headphones, the far end may not hear it.</li>
           </ul>
           <p><a class="button button-quiet" href="/faq/">All the questions</a></p>
         </div>

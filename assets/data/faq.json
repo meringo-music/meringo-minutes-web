@@ -139,16 +139,17 @@
         "crash logs",
         "data"
       ],
-      "answer": "By default, no. The app's own traffic is models coming in the first time they're needed, a once-a-day check for a new version, which carries nothing about your meetings, and the new version itself if you choose to install it. There's no analytics, telemetry or crash-reporting code in the app. If you point the summariser at Ollama on another machine, each transcript goes there, and the privacy panel turns orange and names it.",
+      "answer": "By default, no. The app's own traffic is models coming in the first time they're needed, a once-a-day check for a new version, which carries nothing about your meetings, and the new version itself if you choose to install it. There's no analytics, telemetry or crash-reporting code in the app. If you point the summariser at Ollama on another machine, each transcript goes there, and the privacy panel turns orange and names it. The same is true if you pick one of Ollama's cloud models, which run on Ollama's servers.",
       "facts": [],
       "app": [],
       "group": "privacy",
       "sources": [
         "claims.csv: No analytics, telemetry or crash-reporting SDK is present; COPY-BLOCKS: privacy panel green",
         "Meringo Minutes app repo, Support/Info.plist: SUEnableAutomaticChecks true, SUScheduledCheckInterval 86400, SUFeedURL https://updates.meringominutes.app/appcast.xml, no SUEnableSystemProfiling; docs/SPARKLE.md; Settings ▸ Storage & Privacy; StorageSettingsView.swift:85 (the switch) and :194-197 (its caption)",
-        "claims.csv: The app warns, in orange and by name; COPY-BLOCKS: privacy panel orange"
+        "claims.csv: The app warns, in orange and by name; COPY-BLOCKS: privacy panel orange",
+        "Meringo Minutes app repo, StorageSettingsView.swift (the cloud model explanation) and docs/DECISIONS.md, 2026-12-21: A cloud model is named, not blocked"
       ],
-      "asOf": "2026-10-11"
+      "asOf": "2026-12-25"
     },
     {
       "id": "f06",
@@ -245,15 +246,16 @@
         "network",
         "ollama server"
       ],
-      "answer": "Yes: point the server URL in Settings at another machine running Ollama. Each transcript is then sent there, and the privacy panel turns orange and names the machine. The audio and the transcript stay stored on your Mac.",
+      "answer": "Yes: point the server URL in Settings at another machine running Ollama. Each transcript is then sent there, and the privacy panel turns orange and names the machine. The audio and the transcript stay stored on your Mac. Ollama's cloud models work the same way, except that the other machine is Ollama's.",
       "facts": [],
       "app": [],
       "group": "privacy",
       "sources": [
         "capture README §4, frame 15",
-        "COPY-BLOCKS: privacy panel orange; claims.csv: The app warns, in orange and by name"
+        "COPY-BLOCKS: privacy panel orange; claims.csv: The app warns, in orange and by name",
+        "Meringo Minutes app repo, StorageSettingsView.swift (the cloud model explanation) and docs/DECISIONS.md, 2026-12-21: A cloud model is named, not blocked"
       ],
-      "asOf": "2026-09-23"
+      "asOf": "2026-12-25"
     },
     {
       "id": "f10",
@@ -367,10 +369,11 @@
         "made up",
         "invented"
       ],
-      "answer": "As far as you can check it. Most summary sentences carry a timestamp, and with Ollama a second model sets aside what it can't support. Neither is perfect. In the demo, 4 of 11 timestamps point at a line that doesn't state the claim, and the check kept a sentence that merged two facts.",
+      "answer": "As far as you can check it. Most summary sentences carry a timestamp, and with Ollama a second model sets aside what it can't support. Neither is perfect. In the demo, none of the 11 timestamps landed on a line that states the whole claim: 4 point at a line that doesn't state it, and 7 at a line that states part of it. The check also kept a sentence that merged two facts.",
       "facts": [
+        "demo-anchored",
         "demo-anchor-miss",
-        "demo-anchored"
+        "demo-anchor-partial"
       ],
       "app": [],
       "group": "accuracy",
@@ -378,7 +381,7 @@
         "DECISIONS 2026-09-21; AUDIT: app's own state",
         "AUDIT counts; AUDIT row 8"
       ],
-      "asOf": "2026-09-23"
+      "asOf": "2026-12-25"
     },
     {
       "id": "f15",
@@ -602,7 +605,7 @@
         "wrong answer",
         "incorrect"
       ],
-      "answer": "Yes. In the demo it refused one question the meeting did answer, and it added “dollars” to another answer when nobody named a currency. Asked again, it gave the same answer word for word, mistake included.",
+      "answer": "Yes. In the demo it said it found nothing for one question the meeting did answer, and it added “dollars” to another answer when nobody named a currency. Asked again, it gave the same answer word for word, mistake included.",
       "facts": [],
       "app": [],
       "group": "ask",
@@ -610,7 +613,7 @@
         "ASK-BANK Q3, Q6",
         "ASK-BANK: Repeats"
       ],
-      "asOf": "2026-09-23"
+      "asOf": "2026-12-25"
     },
     {
       "id": "f23",
@@ -874,17 +877,24 @@
         "gb",
         "minimum memory"
       ],
-      "answer": "I don't know the minimum yet. I've measured it only on an M4 with 24 GB.",
+      "answer": "16 GB is the least it's been tried with, and it's tight. My M4 with 24 GB, held down to 16 GB, finished an hour of audio in about 30 minutes, against 26½ minutes with all of it. It ran almost out of memory on the way, so expect the Mac to drag while the notes are written, and leave about 10 GB of disk free on top of the models. That was one run. It hasn't been tried on a Mac sold with 16 GB, or with anything less.",
       "facts": [
+        "capped-memory",
         "test-mac-chip",
-        "test-mac-memory"
+        "test-mac-memory",
+        "capped-memory",
+        "capped-hour-processing",
+        "hour-processing",
+        "capped-swap",
+        "capped-memory"
       ],
       "app": [],
       "group": "setup",
       "sources": [
-        "capture README §2"
+        "capture README §2",
+        "Minutes room, 2026-11-29: a 16 GB Mac, simulated (HQ journal, mac, note 0643cba6b30d)"
       ],
-      "asOf": "2026-09-23"
+      "asOf": "2026-12-25"
     },
     {
       "id": "f36",
@@ -902,15 +912,16 @@
         "without ollama",
         "ollama required"
       ],
-      "answer": "Ollama is a free app that runs language models, by default on your own Mac. Meringo Minutes uses it for the summary, the check and Ask. Without it, a meeting is still transcribed and its summary waits for Ollama. Apple Intelligence is listed in Settings as experimental.",
+      "answer": "Ollama is a free app that runs language models, by default on your own Mac. It also offers cloud models, which run on its servers; the default setup doesn't use them, and if you pick one, each transcript is sent there. Meringo Minutes uses it for the summary, the check and Ask. Without it, a meeting is still transcribed and its summary waits for Ollama. Apple Intelligence is listed in Settings as experimental.",
       "facts": [],
       "app": [],
       "group": "setup",
       "sources": [
         "app README: Getting started; SYNTH addendum; DECISIONS 2026-09-21",
-        "app CHANGELOG 1.1.0: audit-t1"
+        "app CHANGELOG 1.1.0: audit-t1",
+        "Meringo Minutes app repo, StorageSettingsView.swift (the cloud model explanation) and docs/DECISIONS.md, 2026-12-21: A cloud model is named, not blocked"
       ],
-      "asOf": "2026-09-23"
+      "asOf": "2026-12-25"
     },
     {
       "id": "f37",
@@ -958,17 +969,19 @@
         "monthly",
         "how much"
       ],
-      "answer": "$79 during the first month after launch, then $99. You pay once, and there's no subscription.",
+      "answer": "$79 during the first month after launch, then $99. You pay once, and there's no subscription. One licence covers one Mac and every 1.x update.",
       "facts": [
         "price-launch",
-        "price"
+        "price",
+        "licence-series"
       ],
       "app": [],
       "group": "price",
       "sources": [
-        "DECISIONS 2026-09-23: price; S2 §1n"
+        "DECISIONS 2026-09-23: price; S2 §1n",
+        "HQ rulings: Minutes price (one Mac per licence) and licence scope (every 1.x)"
       ],
-      "asOf": "2026-09-23"
+      "asOf": "2026-12-25"
     },
     {
       "id": "f40",
@@ -1084,7 +1097,7 @@
         "being recorded",
         "notify"
       ],
-      "answer": "Yes, by default. As recording starts, the app says out loud: “I'm recording this meeting to take notes. The recording stays on my Mac.” You can change the words or switch it off, and it stays on until you do. A recording made without it is marked Unannounced.",
+      "answer": "Yes, by default. As recording starts, the app says out loud: “I'm recording this meeting to take notes. The recording stays on my Mac.” You can change the words or switch it off, and it stays on until you do. If you're on headphones, the far end of a call may not hear it, so tell them yourself. A recording made without it is marked Unannounced.",
       "facts": [],
       "app": [
         "I'm recording this meeting to take notes. The recording stays on my Mac."
@@ -1095,7 +1108,7 @@
         "COPY-BLOCKS: FAQ, other people; app CHANGELOG 1.1.0: Recording and transcription",
         "app CHANGELOG 1.1.0: Recording and transcription"
       ],
-      "asOf": "2026-09-23"
+      "asOf": "2026-12-25"
     },
     {
       "id": "f46",

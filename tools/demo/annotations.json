@@ -11,8 +11,8 @@
       "{lineNo} of {anchored} timestamps land on a line that doesn't say the claim",
       "the other {linePartly} land on a line that says only part of it",
       "{keptPartly} of {kept} kept sentences are only partly supported by the transcript",
-      "{trapsRefused} of {traps} questions the meeting doesn't answer, or answers only in part: refused",
-      "{answerableRefused} of {answerable} answerable questions: refused anyway",
+      "{trapsRefused} of {traps} questions the meeting doesn't fully answer: it said so",
+      "{answerableRefused} of {answerable} questions it could have answered: missed",
       "{invented} answer adds a word nobody said"
     ],
     "auditBy": "Audit note, not from the app"
